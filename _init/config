@@ -1,0 +1,15 @@
+Package: chart_en_US-Streamapac-SPV
+Version: 2.4.1-1
+Name: Streamapac SPV COA
+Title: Streamapac SPV Chart of Accounts
+Description: Streamapac fund/SPV chart: Asset, Liability, Equity, Revenue/G&L, Expense groups with 225 accounts plus FA helpers (1060, 1065, 9990).
+Encoding: utf-8
+Author: Streamapac / PRpack
+Maintenance: Streamapac / PRpack
+Homepage: 
+Depends: 
+Type: chart
+InstallPath: sql
+SqlScript: en_US-Streamapac-SPV.sql
+Filename: chart_en_US-Streamapac-SPV-2.4.1-1
+DefaultStatus: inactive
