@@ -2,24 +2,14 @@
 /**********************************************************************
  * One-click web installer for Streamapac SPV COA (for Ankur / ops).
  *
- * 1. Copy this folder to modules/Streamapack_SPV_COA/
- * 2. Log in as Company 0
- * 3. Open: /modules/Streamapack_SPV_COA/INSTALL.php
- * 4. Click "Install chart package"
+ * Path: /modules/Streamapack_SPV_COA/INSTALL.php
  ***********************************************************************/
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
+// FA-style relative root (this file lives in modules/Streamapack_SPV_COA/)
+$path_to_root = '../..';
 $pack_root = __DIR__;
-$webroot = realpath($pack_root . '/../..');
-if ($webroot === false || !is_file($webroot . '/includes/session.inc')) {
-	http_response_code(500);
-	echo 'Cannot locate PRPack web root.';
-	exit(1);
-}
-
-$path_to_root = $webroot;
-chdir($webroot);
 
 include_once($path_to_root . '/includes/session.inc');
 
@@ -50,7 +40,8 @@ function streamapac_install_page($title, $body_html, $ok = null)
 if (!isset($_SESSION['wa_current_user']) || !$_SESSION['wa_current_user']->logged_in()) {
 	streamapac_install_page('Login required',
 		'<div class="msg">Please log in to PRPack first, then open this page again.</div>'
-		. '<p class="muted">Use <strong>Company 0</strong> (system / first company).</p>', false);
+		. '<p class="muted">Use <strong>Company 0</strong> (system / first company).</p>'
+		. '<p class="muted">Correct URL: <code>/modules/Streamapack_SPV_COA/INSTALL.php</code></p>', false);
 }
 
 if ((int)$_SESSION['wa_current_user']->company !== 0) {
@@ -72,9 +63,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['install'])) {
 	streamapac_install_page('Install Streamapac SPV COA',
 		'<p class="muted">Click the button below. No command line needed.</p>'
 		. '<p class="muted">This only registers the chart for <strong>new companies</strong>. Existing companies are not changed.</p>'
+		. '<p class="muted">Install location: <code>modules/Streamapack_SPV_COA</code></p>'
 		. '<p class="muted">Package status: <strong>' . $status . '</strong></p>'
 		. ($pkg_ok
-			? '<form method="post"><button class="btn" type="submit" name="install" value="1">Install chart package</button></form>'
+			? '<form method="post" action="INSTALL.php"><button class="btn" type="submit" name="install" value="1">Install chart package</button></form>'
 			: '<div class="msg">Cannot install until <code>dist/chart_en_US-Streamapac-SPV-2.4.1-1.pkg</code> is present.</div>')
 		. '<p class="muted" style="margin-top:20px"><strong>After install, check:</strong></p>'
 		. '<ol class="muted">'
@@ -84,7 +76,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['install'])) {
 }
 
 require_once $pack_root . '/tools/install_chart_lib.inc.php';
-$result = streamapac_chart_install_package($pack_root, $path_to_root, false);
+
+// Resolve absolute webroot for package I/O (session may leave cwd elsewhere)
+$webroot = realpath($pack_root . '/../..');
+if ($webroot === false) {
+	streamapac_install_page('Install failed',
+		'<div class="msg">Cannot resolve PRPack web root from Streamapack_SPV_COA.</div>', false);
+}
+chdir($webroot);
+
+$result = streamapac_chart_install_package($pack_root, $webroot, false);
 
 if (!$result['ok']) {
 	streamapac_install_page('Install failed',

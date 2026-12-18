@@ -2,7 +2,7 @@ Package: chart_en_US-Streamapac-SPV
 Version: 2.4.1-1
 Name: Streamapac SPV COA
 Title: Streamapac SPV Chart of Accounts
-Description: Streamapac fund/SPV chart: Asset, Liability, Equity, Revenue/G&L, Expense groups with 225 accounts plus FA helpers (1060, 1065, 9990).
+Description: Streamapac fund/SPV chart: Asset, Liability, Equity, Revenue/G&L, Expense groups with 225 five-digit accounts plus 99900 Year Profit/Loss.
 Encoding: utf-8
 Author: Streamapac / PRpack
 Maintenance: Streamapac / PRpack

@@ -6,8 +6,25 @@
 
 function streamapac_chart_install_package($pack_root, $path_to_root, $do_build = false)
 {
+	// Always use absolute paths — FA may have defined VARLIB_PATH / PKG_CACHE_PATH
+	// as relative strings (e.g. ../../tmp) which break after chdir().
+	$abs_root = realpath($path_to_root);
+	if ($abs_root === false)
+		return array('ok' => false, 'message' => "Invalid web root: $path_to_root", 'ext_id' => null);
+	$path_to_root = $abs_root;
+	$pack_root = realpath($pack_root);
+	if ($pack_root === false)
+		return array('ok' => false, 'message' => 'Invalid Streamapack_SPV_COA pack root.', 'ext_id' => null);
+
+	$tmp_dir = $path_to_root . '/tmp';
+	$cache_base = $path_to_root . '/modules/_cache';
+	if (!is_dir($tmp_dir) && !@mkdir($tmp_dir, 0777, true))
+		return array('ok' => false, 'message' => "Cannot create tmp dir: $tmp_dir", 'ext_id' => null);
+	if (!is_dir($cache_base) && !@mkdir($cache_base, 0777, true))
+		return array('ok' => false, 'message' => "Cannot create cache dir: $cache_base", 'ext_id' => null);
+
 	if (!defined('VARLIB_PATH'))
-		define('VARLIB_PATH', $path_to_root . '/tmp');
+		define('VARLIB_PATH', $tmp_dir);
 
 	if (!function_exists('display_error')) {
 		function display_error($msg, $center = true)
@@ -103,11 +120,12 @@ function streamapac_chart_install_package($pack_root, $path_to_root, $do_build =
 	$pkg_filename = 'chart_en_US-Streamapac-SPV-2.4.1-1';
 	$pkg_id = 'chart_en_US-Streamapac-SPV';
 	$legacy_ids = array('en_US-Streamapac-SPV', $pkg_id);
-	$dist_pkg = $pack_root . '/dist/' . $pkg_filename . '.pkg';
-	$tmp_pkg = VARLIB_PATH . '/' . $pkg_filename . '.pkg';
+	$dist_pkg = $pack_root . DIRECTORY_SEPARATOR . 'dist' . DIRECTORY_SEPARATOR . $pkg_filename . '.pkg';
+	$tmp_pkg = $tmp_dir . DIRECTORY_SEPARATOR . $pkg_filename . '.pkg';
+	$cache_dir = $cache_base . DIRECTORY_SEPARATOR . $pkg_filename;
 
 	if ($do_build || !is_readable($dist_pkg)) {
-		$build = $pack_root . '/tools/build_pkg.php';
+		$build = $pack_root . DIRECTORY_SEPARATOR . 'tools' . DIRECTORY_SEPARATOR . 'build_pkg.php';
 		if (!is_readable($build))
 			return array('ok' => false, 'message' => "Missing package and build script: $dist_pkg", 'ext_id' => null);
 		$php = defined('PHP_BINARY') && PHP_BINARY ? PHP_BINARY : 'php';
@@ -119,7 +137,9 @@ function streamapac_chart_install_package($pack_root, $path_to_root, $do_build =
 	if (!@copy($dist_pkg, $tmp_pkg))
 		return array('ok' => false, 'message' => "Cannot copy package to $tmp_pkg", 'ext_id' => null);
 
-	global $installed_extensions, $next_extension_id, $db_connections;
+	global $installed_extensions, $next_extension_id, $db_connections, $path_to_root;
+	// Keep FA helpers pointed at absolute root for write_extensions / get_company_extensions
+	$path_to_root = $abs_root;
 
 	include $path_to_root . '/installed_extensions.php';
 	$exts = get_company_extensions();
@@ -134,7 +154,7 @@ function streamapac_chart_install_package($pack_root, $path_to_root, $do_build =
 		'sql' => 'en_US-Streamapac-SPV.sql',
 		'encoding' => 'utf-8',
 		'title' => 'Streamapac SPV Chart of Accounts',
-		'description' => 'Streamapac fund/SPV chart: Asset, Liability, Equity, Revenue/G&L, Expense groups with 225 accounts plus FA helpers (1060, 1065, 9990).',
+		'description' => 'Streamapac fund/SPV chart: Asset, Liability, Equity, Revenue/G&L, Expense groups with 225 five-digit accounts plus 99900 Year Profit/Loss.',
 	);
 
 	$ext_id = null;
@@ -142,19 +162,21 @@ function streamapac_chart_install_package($pack_root, $path_to_root, $do_build =
 		$found = array_search_key($old, $exts, 'package');
 		if ($found !== null) {
 			$ext_id = $found;
-			if ($old !== $pkg_id)
-				@uninstall_package($old);
+			// Skip uninstall_package() — it relies on relative PKG_CACHE_PATH.
+			// We wipe our absolute cache dir below instead.
 			break;
 		}
 	}
 	if ($ext_id === null)
 		$ext_id = $next_extension_id++;
 
-	$cache_dir = PKG_CACHE_PATH . '/' . $pkg_filename;
 	if (is_dir($cache_dir))
 		flush_dir($cache_dir, true);
+	if (!is_dir($cache_dir) && !@mkdir($cache_dir, 0777, true))
+		return array('ok' => false, 'message' => "Cannot create cache dir: $cache_dir", 'ext_id' => null);
 
-	$package = new package($tmp_pkg);
+	// Explicit absolute basedir — do not trust relative PKG_CACHE_PATH
+	$package = new package($tmp_pkg, $cache_dir);
 	if (!$package->install()) {
 		$err = count($package->error) ? implode("\n", $package->error) : 'unknown package install error';
 		return array('ok' => false, 'message' => $err, 'ext_id' => null);

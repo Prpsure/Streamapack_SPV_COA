@@ -7,7 +7,7 @@
 
 -- Compatibility: 2.4.x
 -- Package: en_US-Streamapac-SPV
--- Accounts: 228 fund COA + FA cash/P&L helpers
+-- Accounts: 225 fund COA + 99900 Year Profit/Loss
 
 SET NAMES latin1;
 
@@ -96,8 +96,8 @@ CREATE TABLE `0_bank_accounts` (
 -- Data of table `0_bank_accounts` --
 
 INSERT INTO `0_bank_accounts` VALUES
-('1060', '0', 'Current account', 'N/A', 'N/A', NULL, 'USD', '1', '1', '50201', '0000-00-00 00:00:00', '0', '0'),
-('1065', '3', 'Petty Cash account', 'N/A', 'N/A', NULL, 'USD', '0', '2', '50201', '0000-00-00 00:00:00', '0', '0');
+('10603', '0', 'Current account', 'N/A', 'N/A', NULL, 'USD', '1', '1', '50201', '0000-00-00 00:00:00', '0', '0'),
+('10601', '3', 'Petty Cash account', 'N/A', 'N/A', NULL, 'USD', '0', '2', '50201', '0000-00-00 00:00:00', '0', '0');
 
 -- Structure of table `0_bank_trans` --
 
@@ -203,9 +203,6 @@ CREATE TABLE `0_chart_master` (
 -- Data of table `0_chart_master` --
 
 INSERT INTO `0_chart_master` VALUES
-('1060', '', 'Cash at bank', '1', '0'),
-('1065', '', 'Petty Cash', '1', '0'),
-('9990', '', 'Year Profit/Loss', '5', '0'),
 ('10101', '', 'Accrued other income', '1', '0'),
 ('10102', '', 'Accrued redemption fee income', '1', '0'),
 ('10201', '', 'Accrued bank interest income', '1', '0'),
@@ -430,7 +427,8 @@ INSERT INTO `0_chart_master` VALUES
 ('51611', '', 'Trade fee expense', '5', '0'),
 ('51612', '', 'Transaction fee expense', '5', '0'),
 ('51613', '', 'Trustee fee expense', '5', '0'),
-('51701', '', 'Valuation fee expense', '5', '0');
+('51701', '', 'Valuation fee expense', '5', '0'),
+('99900', '', 'Year Profit/Loss', '5', '0');
 
 -- Structure of table `0_chart_types` --
 
@@ -1186,9 +1184,9 @@ INSERT INTO `0_quick_entry_lines` VALUES
 ('1', '1', '0', '', 't-', '1', '0', '0'),
 ('2', '2', '0', '', 't-', '1', '0', '0'),
 ('3', '3', '0', '', 't-', '1', '0', '0'),
-('4', '3', '0', '', '=', '4010', '0', '0'),
-('5', '1', '0', '', '=', '5765', '0', '0'),
-('6', '2', '0', '', '=', '5780', '0', '0');
+('4', '3', '0', '', '=', '40901', '0', '0'),
+('5', '1', '0', '', '=', '50112', '0', '0'),
+('6', '2', '0', '', '=', '50112', '0', '0');
 
 -- Structure of table `0_recurrent_invoices` --
 
@@ -1477,10 +1475,10 @@ CREATE TABLE `0_stock_category` (
 -- Data of table `0_stock_category` --
 
 INSERT INTO `0_stock_category` VALUES
-('1', 'Components', '1', 'each', 'B', '4010', '5010', '1510', '5040', '1530', '0', '0', '0', '0', '0'),
-('2', 'Charges', '1', 'each', 'D', '4010', '5010', '1510', '5040', '1530', '0', '0', '0', '0', '0'),
-('3', 'Systems', '1', 'each', 'M', '4010', '5010', '1510', '5040', '1530', '0', '0', '0', '0', '0'),
-('4', 'Services', '1', 'hr', 'D', '4010', '5010', '1510', '5040', '1530', '0', '0', '0', '0', '0');
+('1', 'Components', '1', 'each', 'B', '40901', '10602', '51007', '51401', '10602', '0', '0', '0', '0', '0'),
+('2', 'Charges', '1', 'each', 'D', '40901', '10602', '51007', '51401', '10602', '0', '0', '0', '0', '0'),
+('3', 'Systems', '1', 'each', 'M', '40901', '10602', '51007', '51401', '10602', '0', '0', '0', '0', '0'),
+('4', 'Services', '1', 'hr', 'D', '40901', '10602', '51007', '51401', '10602', '0', '0', '0', '0', '0');
 
 -- Structure of table `0_stock_fa_class` --
 
@@ -1703,7 +1701,7 @@ INSERT INTO `0_sys_prefs` VALUES
 ('round_to', 'setup.company', 'int', 5, '1'),
 ('login_tout', 'setup.company', 'smallint', 6, '600'),
 ('past_due_days', 'glsetup.general', 'int', 11, '30'),
-('profit_loss_year_act', 'glsetup.general', 'varchar', 15, '9990'),
+('profit_loss_year_act', 'glsetup.general', 'varchar', 15, '99900'),
 ('retained_earnings_act', 'glsetup.general', 'varchar', 15, '30302'),
 ('bank_charge_act', 'glsetup.general', 'varchar', 15, '50201'),
 ('exchange_diff_act', 'glsetup.general', 'varchar', 15, '40301'),
@@ -1713,7 +1711,7 @@ INSERT INTO `0_sys_prefs` VALUES
 ('legal_text', 'glsetup.customer', 'tinytext', 0, ''),
 ('freight_act', 'glsetup.customer', 'varchar', 15, '50201'),
 ('debtors_act', 'glsetup.sales', 'varchar', 15, '10901'),
-('default_sales_act', 'glsetup.sales', 'varchar', 15, '40101'),
+('default_sales_act', 'glsetup.sales', 'varchar', 15, '40901'),
 ('default_sales_discount_act', 'glsetup.sales', 'varchar', 15, '40901'),
 ('default_prompt_payment_act', 'glsetup.sales', 'varchar', 15, '40901'),
 ('default_delivery_required', 'glsetup.sales', 'smallint', 6, '1'),
@@ -1726,10 +1724,10 @@ INSERT INTO `0_sys_prefs` VALUES
 ('po_over_charge', 'glsetup.purchase', 'int', 11, '10'),
 ('allow_negative_stock', 'glsetup.inventory', 'tinyint', 1, '0'),
 ('default_inventory_act', 'glsetup.items', 'varchar', 15, '10602'),
-('default_cogs_act', 'glsetup.items', 'varchar', 15, '50801'),
+('default_cogs_act', 'glsetup.items', 'varchar', 15, '51007'),
 ('default_adj_act', 'glsetup.items', 'varchar', 15, '51401'),
-('default_inv_sales_act', 'glsetup.items', 'varchar', 15, '40101'),
-('default_wip_act', 'glsetup.items', 'varchar', 15, '10603'),
+('default_inv_sales_act', 'glsetup.items', 'varchar', 15, '40901'),
+('default_wip_act', 'glsetup.items', 'varchar', 15, '10602'),
 ('default_workorder_required', 'glsetup.manuf', 'int', 11, '20'),
 ('version_id', 'system', 'varchar', 11, '2.4.1'),
 ('auto_curr_reval', 'setup.company', 'smallint', 6, '1'),
@@ -1838,7 +1836,7 @@ CREATE TABLE `0_tax_types` (
 -- Data of table `0_tax_types` --
 
 INSERT INTO `0_tax_types` VALUES
-('1', '5', '2150', '2150', 'Tax', '0');
+('1', '5', '21808', '21808', 'Tax', '0');
 
 -- Structure of table `0_trans_tax_details` --
 
