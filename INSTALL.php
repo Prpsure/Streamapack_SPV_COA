@@ -54,7 +54,7 @@ if (!$_SESSION['wa_current_user']->can_access('SA_CREATEMODULES')) {
 		'<div class="msg">Your login needs permission to install charts/modules.</div>', false);
 }
 
-$pkg_ok = is_file($pack_root . '/dist/chart_en_US-Streamapac-SPV-2.4.1-1.pkg');
+$pkg_ok = is_file($pack_root . '/dist/chart_en_US-Streamapac-SPV-2.4.2.pkg');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['install'])) {
 	$status = $pkg_ok
@@ -67,10 +67,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['install'])) {
 		. '<p class="muted">Package status: <strong>' . $status . '</strong></p>'
 		. ($pkg_ok
 			? '<form method="post" action="INSTALL.php"><button class="btn" type="submit" name="install" value="1">Install chart package</button></form>'
-			: '<div class="msg">Cannot install until <code>dist/chart_en_US-Streamapac-SPV-2.4.1-1.pkg</code> is present.</div>')
+			: '<div class="msg">Cannot install until <code>dist/chart_en_US-Streamapac-SPV-2.4.2.pkg</code> is present.</div>')
 		. '<p class="muted" style="margin-top:20px"><strong>After install, check:</strong></p>'
 		. '<ol class="muted">'
-		. '<li>Setup → Install/Activate Chart of Accounts → <em>Streamapac SPV COA</em> (version 2.4.1-1, utf-8)</li>'
+		. '<li>Setup → Install/Activate Chart of Accounts → <em>Streamapac SPV COA</em> (version 2.4.2, utf-8)</li>'
 		. '<li>Setup → Create/Update Company → Database Script → <em>Streamapac SPV COA</em></li>'
 		. '</ol>');
 }

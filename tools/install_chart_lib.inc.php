@@ -117,7 +117,7 @@ function streamapac_chart_install_package($pack_root, $path_to_root, $do_build =
 	include_once($path_to_root . '/admin/db/company_db.inc');
 	include_once($path_to_root . '/admin/db/maintenance_db.inc');
 
-	$pkg_filename = 'chart_en_US-Streamapac-SPV-2.4.1-1';
+	$pkg_filename = 'chart_en_US-Streamapac-SPV-2.4.2';
 	$pkg_id = 'chart_en_US-Streamapac-SPV';
 	$legacy_ids = array('en_US-Streamapac-SPV', $pkg_id);
 	$dist_pkg = $pack_root . DIRECTORY_SEPARATOR . 'dist' . DIRECTORY_SEPARATOR . $pkg_filename . '.pkg';
@@ -147,14 +147,14 @@ function streamapac_chart_install_package($pack_root, $path_to_root, $do_build =
 	$ext_record = array(
 		'name' => 'Streamapac SPV COA',
 		'package' => $pkg_id,
-		'version' => '2.4.1-1',
+		'version' => '2.4.2',
 		'type' => 'chart',
 		'active' => false,
 		'path' => 'sql',
 		'sql' => 'en_US-Streamapac-SPV.sql',
 		'encoding' => 'utf-8',
 		'title' => 'Streamapac SPV Chart of Accounts',
-		'description' => 'Streamapac fund/SPV chart: Asset, Liability, Equity, Revenue/G&L, Expense groups with 225 five-digit accounts plus 99900 Year Profit/Loss.',
+		'description' => 'Streamapac fund/SPV chart: Asset, Liability, Equity, Revenue/G&L, Expense groups with 225 five-digit accounts plus 59900 Year Profit/Loss.',
 	);
 
 	$ext_id = null;
@@ -197,7 +197,7 @@ function streamapac_chart_install_package($pack_root, $path_to_root, $do_build =
 
 	$msg = "Installed Streamapac SPV COA successfully.\n"
 		. "Package: chart_en_US-Streamapac-SPV\n"
-		. "Version: 2.4.1-1\n"
+		. "Version: 2.4.2\n"
 		. "Encoding: utf-8\n"
 		. "SQL: sql/en_US-Streamapac-SPV.sql";
 

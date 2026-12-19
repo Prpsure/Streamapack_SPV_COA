@@ -1,7 +1,7 @@
 <?php
 /**********************************************************************
  * Build FrontAccounting chart package:
- *   chart_en_US-Streamapac-SPV-2.4.1-1.pkg
+ *   chart_en_US-Streamapac-SPV-2.4.2.pkg
  *
  * Usage (from webroot or this folder):
  *   php modules/Streamapack_SPV_COA/tools/build_pkg.php
@@ -22,7 +22,7 @@ chdir($webroot);
 include_once($path_to_root . '/includes/archive.inc');
 include_once($path_to_root . '/includes/packages.inc');
 
-$pkg_name = 'chart_en_US-Streamapac-SPV-2.4.1-1';
+$pkg_name = 'chart_en_US-Streamapac-SPV-2.4.2';
 $sql_src = $pack_root . '/src/en_US-Streamapac-SPV.sql';
 $config_src = $pack_root . '/_init/config';
 $dist_dir = $pack_root . '/dist';
